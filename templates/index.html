@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blattarchiv – lokales Dokumentenarchiv</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">📄</span><div><h1>Blattarchiv</h1><p id="statusline">Lokales Archiv – offline</p></div></div>
+    <div class="topstats"><span id="stat-total">0 Blätter</span><span id="stat-engine">KI wird geladen …</span></div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Bilder hochladen</h2>
+        <div id="dropzone" class="dropzone">
+          <strong>Bilder hierher ziehen</strong>
+          <span>oder klicken zum Auswählen</span>
+          <small>JPG, PNG, WEBP, BMP, TIF – ein Foto kann mehrere Seiten enthalten</small>
+          <input type="file" id="file-input" multiple accept="image/*,.tif,.tiff,.heic">
+        </div>
+        <div id="progress-wrap" class="progress-wrap hidden">
+          <div class="progress"><div id="progress-bar"></div></div>
+          <p id="progress-text">Import läuft …</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Fächer</h2>
+        <div id="subject-list" class="subject-list"><button class="subject active" data-subject="Alle">Alle <span>…</span></button></div>
+        <details class="add-subject">
+          <summary>+ Neues Fach</summary>
+          <form id="subject-form">
+            <input id="new-subject" placeholder="z. B. Latein" required>
+            <input id="new-subject-keywords" placeholder="Schlagwörter, mit Komma getrennt">
+            <button type="submit">Hinzufügen</button>
+          </form>
+        </details>
+      </section>
+      <p class="hint">Alle Daten bleiben auf diesem PC. Die Erkennung läuft lokal – ohne Cloud und ohne API-Key.</p>
+    </aside>
+
+    <main>
+      <section class="search-area">
+        <div class="search-row">
+          <input id="search-input" type="search" placeholder="Stichwort oder Satz, z. B. „Zeig mir Mathe-Blätter zu Bruchrechnungen“">
+          <select id="search-mode" aria-label="Suchmodus">
+            <option value="auto">Auto</option>
+            <option value="keyword">Stichwort</option>
+            <option value="semantic">Bedeutung</option>
+          </select>
+          <button id="search-button" class="primary">Suchen</button>
+        </div>
+        <div id="answer" class="answer hidden"></div>
+      </section>
+
+      <div class="results-head"><h2 id="results-title">Alle Blätter</h2><span id="results-count"></span></div>
+      <div id="grid" class="grid"></div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content">
+      <button class="close" data-close aria-label="Schließen">×</button>
+      <div class="modal-body">
+        <div class="preview"><img id="detail-image" alt="Blatt"></div>
+        <div class="editor">
+          <label>Titel<input id="detail-title"></label>
+          <label>Fach<select id="detail-subject"></select></label>
+          <label>Seitenzahl<input id="detail-page" type="number" min="1" max="999"></label>
+          <label>Notizen<textarea id="detail-notes" rows="3"></textarea></label>
+          <label>Erkannter Text<textarea id="detail-text" rows="12"></textarea></label>
+          <div class="modal-actions">
+            <button id="detail-save" class="primary">Änderungen speichern</button>
+            <button id="detail-delete" class="danger">Löschen</button>
+          </div>
+          <p id="detail-keywords" class="hint"></p>
+          <p id="detail-meta" class="hint"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
